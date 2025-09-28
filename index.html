@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz Application</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 flex items-center justify-center min-h-screen p-4">
+
+    <div id="quiz-container" class="quiz-container bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8 w-full max-w-2xl text-center">
+        
+        <div id="start-screen">
+            <h1 class="text-4xl font-bold text-indigo-600 dark:text-indigo-400 mb-2">Online Quiz</h1>
+            <p class="text-md text-gray-600 dark:text-gray-400 mb-6">Test your knowledge with 10 challenging questions!</p>
+            
+            <div class="space-y-4 mb-6 text-left">
+                <div>
+                    <label for="category-select" class="block text-md font-medium text-gray-700 dark:text-gray-300 mb-1">Category</label>
+                    <select id="category-select" class="block w-full p-3 border border-gray-300 rounded-lg bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
+                        <option value="">Any Category</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="difficulty-select" class="block text-md font-medium text-gray-700 dark:text-gray-300 mb-1">Difficulty</label>
+                    <select id="difficulty-select" class="block w-full p-3 border border-gray-300 rounded-lg bg-gray-50 focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-indigo-500 dark:focus:border-indigo-500">
+                        <option value="">Any Difficulty</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="start-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg text-lg transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-300 dark:focus:ring-indigo-800">
+                Start Quiz
+            </button>
+            <div id="loading" class="hidden mt-4">
+                <p class="text-gray-500">Loading questions...</p>
+            </div>
+             <div id="error-message" class="hidden mt-4 p-4 text-sm text-red-700 bg-red-100 rounded-lg dark:bg-red-200 dark:text-red-800" role="alert">
+                Could not load questions. Please check your internet connection and try again.
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="flex justify-between items-center mb-6">
+                <div class="text-left">
+                    <p class="text-gray-500 dark:text-gray-400">Question <span id="question-number">1</span>/10</p>
+                    <p class="font-semibold text-lg">Score: <span id="score">0</span></p>
+                </div>
+                <div id="timer" class="text-2xl font-bold bg-indigo-100 dark:bg-indigo-900 text-indigo-600 dark:text-indigo-300 rounded-full w-20 h-20 flex items-center justify-center border-4 border-indigo-200 dark:border-indigo-700">15s</div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg mb-6">
+                <h2 id="question-text" class="text-xl md:text-2xl font-medium text-gray-900 dark:text-white">Question text will appear here.</h2>
+            </div>
+            
+            <div id="answers-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            </div>
+
+            <button id="next-btn" class="hidden w-full mt-8 bg-gray-700 hover:bg-gray-800 text-white font-bold py-3 px-6 rounded-lg text-lg transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600">
+                Next Question
+            </button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="hidden">
+            <h1 class="text-4xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">Quiz Complete!</h1>
+            <div class="bg-indigo-50 dark:bg-gray-700 p-8 rounded-xl mb-6">
+                 <p class="text-2xl text-gray-700 dark:text-gray-300 mb-2">Your Final Score:</p>
+                 <p id="final-score" class="text-6xl font-extrabold text-indigo-600 dark:text-indigo-400">0</p>
+            </div>
+            <button id="restart-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg text-lg transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-300 dark:focus:ring-indigo-800">
+                Play Again
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
